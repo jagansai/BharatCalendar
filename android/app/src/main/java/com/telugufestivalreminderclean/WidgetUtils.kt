@@ -108,9 +108,7 @@ object WidgetUtils {
             if (d != null) {
                 val fests = d.festivals.filter { it.isNotBlank() }
                 if (fests.isNotEmpty()) {
-                    // Show as: formatted date: first festival
-                    val iso = extractIsoDate(d.date) ?: iso
-                    lines += "${formatDateFromIso(iso, language)}: ${fests.first()}"
+                    lines += "${fests.first()} (${formatShortDate(LocalDate.parse(iso), language)})"
                 }
             }
         }
@@ -138,13 +136,18 @@ object WidgetUtils {
         // Select the nearest event from today through the next two days.
         val nearestEvent = (0..2).asSequence()
             .mapNotNull { offset ->
-                val iso = today.plusDays(offset.toLong()).format(formatter)
+                val eventDate = today.plusDays(offset.toLong())
+                val iso = eventDate.format(formatter)
                 val day = findDayByIso(iso) ?: return@mapNotNull null
                 val festivals = day.festivals.filter { it.isNotBlank() }
                 if (festivals.isEmpty()) return@mapNotNull null
 
                 NextFestival(
-                    text = festivals.first(),
+                    text = if (offset == 0) {
+                        festivals.first()
+                    } else {
+                        "${festivals.first()} (${formatShortDate(eventDate, language)})"
+                    },
                     category = normalizeCategory(day.category)
                 )
             }
@@ -157,6 +160,10 @@ object WidgetUtils {
             nearestEvent = nearestEvent
         )
     }
+
+        private fun formatShortDate(date: LocalDate, language: LocaleConfig): String {
+            return "${date.dayOfMonth} ${language.months[date.monthValue - 1]}"
+        }
 
         private fun formatDateFromIso(iso: String, language: LocaleConfig): String {
             try {
