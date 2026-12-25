@@ -1,4 +1,4 @@
-export type SupportedLanguage = 'te' | 'hi' | 'ta';
+export type SupportedLanguage = 'te' | 'en' | 'hi' | 'ta';
 
 export type LanguageConfig = {
   code: SupportedLanguage;
@@ -38,6 +38,13 @@ export type LanguageConfig = {
   upcomingFestivals: string;
   noUpcomingFestivals: string;
   daysUntil: string;
+  language: string;
+  widgetFontSize: string;
+  fontNormal: string;
+  fontLarge: string;
+  fontExtraLarge: string;
+  englishDataFallback: string;
+  settingsError: string;
   months: string[];
   weekdays: string[];
 };

@@ -48,7 +48,10 @@ export function parseFestivalCategory(value: unknown): FestivalCategory {
   }
 }
 
-export function parseFestivalDay(value: unknown): FestivalDay | null {
+export function parseFestivalDay(
+  value: unknown,
+  language: 'te' | 'en' = 'te',
+): FestivalDay | null {
   if (!value || typeof value !== 'object') return null;
 
   const raw = value as Record<string, unknown>;
@@ -62,13 +65,35 @@ export function parseFestivalDay(value: unknown): FestivalDay | null {
           typeof festival === 'string' && festival.trim().length > 0,
       )
     : [];
+  let localized = raw;
+  let localizedFestivals = festivals;
+  if (language === 'en' && raw.en && typeof raw.en === 'object') {
+    const english = raw.en as Record<string, unknown>;
+    if (
+      typeof english.Thidi === 'string' &&
+      english.Thidi.trim().length > 0 &&
+      typeof english.year === 'string' &&
+      english.year.trim().length > 0 &&
+      Array.isArray(english.festivals) &&
+      english.festivals.length === festivals.length &&
+      english.festivals.every(
+        (festival: unknown) =>
+          typeof festival === 'string' && festival.trim().length > 0,
+      )
+    ) {
+      localized = english;
+      localizedFestivals = english.festivals.filter(
+        (festival: unknown): festival is string => typeof festival === 'string',
+      );
+    }
+  }
 
   return {
     date,
     isoDate,
-    Thidi: String(raw.Thidi ?? ''),
-    year: String(raw.year ?? ''),
-    festivals,
+    Thidi: String(localized.Thidi ?? ''),
+    year: String(localized.year ?? ''),
+    festivals: localizedFestivals,
     category: parseFestivalCategory(raw.category),
   };
 }

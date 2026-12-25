@@ -9,6 +9,25 @@ import java.time.format.TextStyle
 import java.util.Locale
 
 object WidgetUtils {
+    const val PREFERENCES = "widget_display_preferences"
+    const val LANGUAGE = "language"
+    const val FONT_SIZE = "font_size"
+
+    fun language(context: Context): String =
+        context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).getString(LANGUAGE, "te")
+            ?: throw IllegalStateException("Widget language is missing")
+
+    fun fontSize(context: Context): String =
+        context.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE).getString(FONT_SIZE, "normal")
+            ?: throw IllegalStateException("Widget font size is missing")
+
+    fun fontScale(context: Context): Float = when (fontSize(context)) {
+        "normal" -> 1f
+        "large" -> 1.25f
+        "extraLarge" -> 1.5f
+        else -> throw IllegalStateException("Invalid widget font size")
+    }
+
     data class LocaleConfig(
         val today: String,
         val year: String,
@@ -37,14 +56,18 @@ object WidgetUtils {
             throw IllegalStateException("festivals.json not found in assets. Run scripts/build-android.ps1 with a language selection before building.", e)
         }
         val type = object : TypeToken<List<FestivalDay>>() {}.type
-        return Gson().fromJson(json, type)
+        val days: List<FestivalDay> = Gson().fromJson(json, type)
+        val selectedLanguage = language(context)
+        return days.map { it.localized(selectedLanguage) }
     }
 
     private fun readLocale(context: Context): LocaleConfig {
+        val language = language(context)
+        require(language == "te" || language == "en") { "Invalid widget language" }
         val json = try {
-            context.assets.open("locale.json").bufferedReader().use { it.readText() }
+            context.assets.open("locale-$language.json").bufferedReader().use { it.readText() }
         } catch (e: Exception) {
-            throw IllegalStateException("locale.json not found in assets. Run scripts/build-android.ps1 with a language selection before building.", e)
+            throw IllegalStateException("Widget locale $language not found in assets.", e)
         }
         return Gson().fromJson(json, LocaleConfig::class.java)
     }

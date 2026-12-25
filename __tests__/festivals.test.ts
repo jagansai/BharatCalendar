@@ -55,6 +55,60 @@ describe('festival data helpers', () => {
     ).toEqual(expect.objectContaining({ category: 'festival' }));
   });
 
+  test('selects English content without changing dates or categories', () => {
+    const raw = {
+      date: '15 జనవరి, 2027 (2027-01-15)',
+      Thidi: 'పుష్య శుక్ల అష్టమి',
+      year: 'శ్రీ పరాభవ నామ సంవత్సరం',
+      festivals: ['మకర సంక్రాంతి'],
+      category: 'regionalHoliday',
+      en: {
+        Thidi: 'Pushya Sukla Ashtami',
+        year: 'Sri Parabhava Nama Samvatsaram',
+        festivals: ['Makara Sankranti'],
+      },
+    };
+    const telugu = parseFestivalDay(raw, 'te');
+    const english = parseFestivalDay(raw, 'en');
+    expect(telugu?.festivals).toEqual(['మకర సంక్రాంతి']);
+    expect(english).toEqual(expect.objectContaining({
+      isoDate: '2027-01-15',
+      category: 'regionalHoliday',
+      Thidi: 'Pushya Sukla Ashtami',
+      year: 'Sri Parabhava Nama Samvatsaram',
+      festivals: ['Makara Sankranti'],
+    }));
+    expect(searchFestivalDays([english!], 'makara', '2027-01-01')).toEqual([english]);
+    expect(searchFestivalDays([telugu!], 'మకర', '2027-01-01')).toEqual([telugu]);
+  });
+
+  test('falls back to Telugu if an English translation is missing or incomplete', () => {
+    const raw = {
+      date: '1 జనవరి, 2027 (2027-01-01)',
+      Thidi: 'నవమి',
+      year: 'పరాభవ',
+      festivals: ['నూతన సంవత్సరం'],
+    };
+    expect(parseFestivalDay(raw, 'en')).toEqual(parseFestivalDay(raw, 'te'));
+    expect(parseFestivalDay({ ...raw, en: { Thidi: 'Navami', year: 'Parabhava', festivals: [] } }, 'en'))
+      .toEqual(parseFestivalDay(raw, 'te'));
+  });
+
+  test('English source covers the requested dates and preserves festival counts', () => {
+    const english: Array<{ date: string; festivals: string[] }> = require('../assets/en_festivals2027.json');
+    const telugu2026: Array<{ date: string; festivals: string[] }> = require('../assets/te_festivals2026.json');
+    const telugu2027: Array<{ date: string; festivals: string[] }> = require('../assets/te_festivals2027.json');
+    const telugu = new Map([...telugu2026, ...telugu2027].map(day => [extractIsoDate(day.date), day]));
+    const expectedDates = [
+      ...Array.from({ length: 7 }, (_, index) => `2026-12-${25 + index}`),
+      ...Array.from({ length: 31 }, (_, index) => `2027-01-${String(index + 1).padStart(2, '0')}`),
+    ];
+    expect(english.map(day => extractIsoDate(day.date))).toEqual(expectedDates);
+    for (const day of english) {
+      expect(day.festivals).toHaveLength(telugu.get(extractIsoDate(day.date))!.festivals.length);
+    }
+  });
+
   test('sorts dates chronologically without mutating the input', () => {
     const days = [
       parseFestivalDay({ date: '2 జనవరి, 2026 (2026-01-02)' }),

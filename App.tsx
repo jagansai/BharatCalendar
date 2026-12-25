@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   StatusBar,
   StyleSheet,
@@ -8,6 +8,7 @@ import {
   Platform,
   PermissionsAndroid,
   ScrollView,
+  Pressable,
 } from 'react-native';
 import { NativeModules } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -19,7 +20,15 @@ import notifee, {
 } from '@notifee/react-native';
 import FestivalCalendar from './src/components/FestivalCalendar';
 import WidgetView from './src/components/WidgetView';
-import language from './src/languages/selected';
+import { LanguageConfig } from './src/languages/types';
+import {
+  AppLanguage,
+  defaultPreferences,
+  loadPreferences,
+  Preferences,
+  savePreferences,
+  WidgetFontSize,
+} from './src/utils/preferences';
 import {
   FestivalDay,
   isoDateFromDate,
@@ -39,14 +48,15 @@ function getTodayAndNextTwoDates(): string[] {
   ];
 }
 
-const allFestivalDays: FestivalDay[] = (
-  require('./assets/festivals.json') as unknown[]
-)
-  .map(parseFestivalDay)
-  .filter((day): day is FestivalDay => day !== null);
+const festivalData: unknown[] = require('./assets/festivals.json');
+
+const languages: Record<AppLanguage, LanguageConfig> = {
+  te: require('./src/languages/te.json'),
+  en: require('./src/languages/en.json'),
+};
 
 // Helper to create channel and schedule notification for 6 AM
-async function setupNotifee(todayFestivals: string[]) {
+async function setupNotifee(todayFestivals: string[], language: LanguageConfig) {
   // Create channel (Android)
   await notifee.createChannel({
     id: 'festival-reminder',
@@ -117,47 +127,47 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   errorText: { color: '#b91c1c', marginBottom: 12, textAlign: 'center' },
+  settings: { marginBottom: 16 },
+  settingLabel: { fontWeight: '600', marginBottom: 6 },
+  settingOptions: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 10 },
+  settingOption: { borderWidth: 1, borderColor: '#9ca3af', borderRadius: 6, padding: 8, marginRight: 8, marginBottom: 4 },
+  settingSelected: { borderColor: '#b45309', backgroundColor: '#ffedd5' },
+  textLight: { color: '#1d2433' },
+  textDark: { color: '#f8fafc' },
+  fallbackText: { marginBottom: 12 },
 });
 
 const App = () => {
   const isDarkMode = useColorScheme() === 'dark';
-  const [festivalDays, setFestivalDays] = useState<FestivalDay[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [showWidgetHint, setShowWidgetHint] = useState(false);
   const [canPin, setCanPin] = useState(false);
+  const [preferences, setPreferences] = useState<Preferences>(defaultPreferences);
+  const [preferencesLoaded, setPreferencesLoaded] = useState(false);
+  const [savingPreferences, setSavingPreferences] = useState(false);
+  const notificationQueue = useRef<Promise<void>>(Promise.resolve());
+  const language = languages[preferences.language];
+  const allFestivalDays = useMemo(
+    () => festivalData
+      .map(day => parseFestivalDay(day, preferences.language))
+      .filter((day): day is FestivalDay => day !== null),
+    [preferences.language],
+  );
+  const settingTextStyle = isDarkMode ? styles.textDark : styles.textLight;
+  const fontOptions: Array<[WidgetFontSize, string]> = [
+    ['normal', language.fontNormal],
+    ['large', language.fontLarge],
+    ['extraLarge', language.fontExtraLarge],
+  ];
 
   useEffect(() => {
     async function setup() {
-      // Request notification permission for Android 13+
-      if (Platform.OS === 'android' && Platform.Version >= 33) {
-        try {
-          await PermissionsAndroid.request(
-            'android.permission.POST_NOTIFICATIONS',
-            {
-              title: language.notificationPermissionTitle,
-              message: language.notificationPermissionMessage,
-              buttonPositive: 'Allow',
-              buttonNegative: 'Deny',
-            },
-          );
-        } catch (err) {
-          // ignore
-        }
-      }
       try {
-        const wantedDates = getTodayAndNextTwoDates();
-        const today = allFestivalDays.filter(
-          day => wantedDates[0] === day.isoDate,
-        );
-        setFestivalDays(today);
-        // Schedule notification for 6AM using Notifee
-        if (today.length > 0) {
-          await setupNotifee(today[0].festivals);
-        } else {
-          await setupNotifee([]);
-        }
-      } catch (e) {
-        setError('Failed to load festival data.');
+        const saved = await loadPreferences();
+        setPreferences(saved);
+        setPreferencesLoaded(true);
+      } catch {
+        setError(languages.te.settingsError);
       }
       // Widget hint logic
       try {
@@ -176,8 +186,59 @@ const App = () => {
     setup();
   }, []);
 
+  useEffect(() => {
+    if (!preferencesLoaded) return;
+    notificationQueue.current = notificationQueue.current
+      .then(async () => {
+        if (Platform.OS === 'android' && Platform.Version >= 33) {
+          await PermissionsAndroid.request(
+            'android.permission.POST_NOTIFICATIONS',
+            {
+              title: language.notificationPermissionTitle,
+              message: language.notificationPermissionMessage,
+              buttonPositive: 'Allow',
+              buttonNegative: 'Deny',
+            },
+          );
+        }
+        const today = allFestivalDays.find(
+          day => getTodayAndNextTwoDates()[0] === day.isoDate,
+        );
+        await setupNotifee(today?.festivals ?? [], language);
+      })
+      .catch(() => setError('Failed to schedule festival notifications.'));
+  }, [allFestivalDays, language, preferencesLoaded]);
+
+  const updatePreferences = async (next: Preferences) => {
+    if (savingPreferences) return;
+    setSavingPreferences(true);
+    try {
+      await savePreferences(next);
+      setPreferences(next);
+      setError(null);
+    } catch {
+      setError(language.settingsError);
+    } finally {
+      setSavingPreferences(false);
+    }
+  };
+
+  const option = (label: string, selected: boolean, onPress: () => void) => (
+    <Pressable
+      key={label}
+      accessibilityRole="button"
+      accessibilityState={{ selected, disabled: !preferencesLoaded || savingPreferences }}
+      disabled={!preferencesLoaded || savingPreferences}
+      onPress={onPress}
+      style={[styles.settingOption, selected && styles.settingSelected]}
+    >
+      <Text style={selected ? styles.textLight : settingTextStyle}>{label}</Text>
+    </Pressable>
+  );
+
   // Compute next-2-days entries that actually have festivals
   const wantedDates = getTodayAndNextTwoDates();
+  const festivalDays = allFestivalDays.filter(day => day.isoDate === wantedDates[0]);
   const nextTwoDaysWithFestivals = allFestivalDays.filter(
     day =>
       wantedDates.slice(1).includes(day.isoDate) && day.festivals.length > 0,
@@ -198,11 +259,40 @@ const App = () => {
           {language.appTitle}
         </Text>
         {error && <Text style={styles.errorText}>{error}</Text>}
+        <View style={styles.settings}>
+          <Text style={[styles.settingLabel, settingTextStyle]}>{language.language}</Text>
+          <View style={styles.settingOptions}>
+            {(['te', 'en'] as const).map(code =>
+              option(code === 'te' ? 'తెలుగు' : 'English', preferences.language === code, () =>
+                updatePreferences({ ...preferences, language: code }),
+              ),
+            )}
+          </View>
+          {Platform.OS === 'android' && (
+            <>
+              <Text style={[styles.settingLabel, settingTextStyle]}>{language.widgetFontSize}</Text>
+              <View style={styles.settingOptions}>
+                {fontOptions.map(([size, label]) =>
+                  option(label, preferences.widgetFontSize === size, () =>
+                    updatePreferences({ ...preferences, widgetFontSize: size }),
+                  ),
+                )}
+              </View>
+            </>
+          )}
+        </View>
+        {language.englishDataFallback ? (
+          <Text style={[styles.fallbackText, settingTextStyle]}>
+            {language.englishDataFallback}
+          </Text>
+        ) : null}
         <FestivalCalendar
           festivalDays={allFestivalDays}
           isDarkMode={isDarkMode}
+          language={language}
         />
         <WidgetView
+          language={language}
           festivalDays={festivalDays}
           nextTwoDaysWithFestivals={nextTwoDaysWithFestivals}
           isDarkMode={isDarkMode}

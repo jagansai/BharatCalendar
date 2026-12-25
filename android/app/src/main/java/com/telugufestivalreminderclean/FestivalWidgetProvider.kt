@@ -7,6 +7,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Color
+import android.util.TypedValue
 import android.widget.RemoteViews
 
 class FestivalWidgetProvider : AppWidgetProvider() {
@@ -33,6 +34,7 @@ class FestivalWidgetProvider : AppWidgetProvider() {
         info: WidgetUtils.WidgetInfo
     ) {
         val labels = WidgetUtils.getLabels(context)
+        val fontScale = WidgetUtils.fontScale(context)
         val nearestEvent = info.nearestEvent
         val launchIntent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
@@ -47,6 +49,9 @@ class FestivalWidgetProvider : AppWidgetProvider() {
         for (widgetId in widgetIds) {
             val views = RemoteViews(context.packageName, R.layout.festival_widget)
             views.setOnClickPendingIntent(R.id.widget_root, launchPendingIntent)
+            views.setTextViewTextSize(R.id.tvYear, TypedValue.COMPLEX_UNIT_SP, 12f * fontScale)
+            views.setTextViewTextSize(R.id.tvThidi, TypedValue.COMPLEX_UNIT_SP, 14f * fontScale)
+            views.setTextViewTextSize(R.id.tvFestivals, TypedValue.COMPLEX_UNIT_SP, 16f * fontScale)
 
             // Keep the year and thidhi visible while showing the nearest event when available.
             views.setViewVisibility(R.id.tvYear, android.view.View.VISIBLE)

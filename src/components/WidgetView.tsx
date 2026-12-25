@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
-import language from '../languages/selected';
+import { LanguageConfig } from '../languages/types';
 import { formatDateFromIso } from '../utils/date';
 
 type FestivalDay = {
@@ -11,6 +11,7 @@ type FestivalDay = {
 };
 
 type Props = {
+  language: LanguageConfig;
   festivalDays: FestivalDay[];
   nextTwoDaysWithFestivals: FestivalDay[];
   isDarkMode: boolean;
@@ -21,7 +22,7 @@ type Props = {
 };
 
 export default function WidgetView(props: Props) {
-  const { festivalDays, nextTwoDaysWithFestivals, showWidgetHint, canPin, onRequestPin, onDismissHint } = props;
+  const { festivalDays, nextTwoDaysWithFestivals, showWidgetHint, canPin, onRequestPin, onDismissHint, language } = props;
 
   return (
     <View style={styles.widgetChrome}>

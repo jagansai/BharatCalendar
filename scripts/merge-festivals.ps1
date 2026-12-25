@@ -1,30 +1,80 @@
-# Script to merge Telugu festival JSON files with proper UTF-8 encoding
-# This fixes Unicode corruption issues
+param(
+    [ValidatePattern('^te_festivals(\d{4})?$')]
+    [string]$FestivalsToken = 'te_festivals'
+)
 
 $ErrorActionPreference = "Stop"
 
-# Define paths
 $assetsDir = Join-Path $PSScriptRoot ".." "assets"
-$te2025File = Join-Path $assetsDir "te_festivals2025.json"
-$te2026File = Join-Path $assetsDir "te_festivals2026.json"
 $outputFile = Join-Path $assetsDir "festivals.json"
 
-Write-Host "Merging festival files with proper UTF-8 encoding..." -ForegroundColor Cyan
+function Get-IsoDate {
+    param([object]$Entry, [string]$Source)
+    if ($Entry.date -isnot [string]) { throw "Missing date in $Source" }
+    $match = [regex]::Match($Entry.date, '\((\d{4}-\d{2}-\d{2})\)')
+    $date = [DateTime]::MinValue
+    if (-not $match.Success -or -not [DateTime]::TryParseExact(
+        $match.Groups[1].Value, 'yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture,
+        [System.Globalization.DateTimeStyles]::None, [ref]$date
+    )) { throw "Invalid date in $Source : $($Entry.date)" }
+    return $match.Groups[1].Value
+}
 
-# Read JSON files with UTF-8 encoding
-$festivals2025 = Get-Content -Path $te2025File -Raw -Encoding UTF8 | ConvertFrom-Json
-$festivals2026 = Get-Content -Path $te2026File -Raw -Encoding UTF8 | ConvertFrom-Json
+$files = @(Get-ChildItem -LiteralPath $assetsDir -File | Where-Object {
+    $_.Name -match '^te_festivals\d{4}\.json$'
+} | Sort-Object Name)
+$selectedFiles = @($files | Where-Object { $_.BaseName.StartsWith($FestivalsToken) })
+if ($selectedFiles.Count -eq 0) { throw "No Telugu festival files found for $FestivalsToken" }
 
-Write-Host "Loaded $($festivals2025.Count) entries from 2025"
-Write-Host "Loaded $($festivals2026.Count) entries from 2026"
+$allByDate = @{}
+$selectedDates = [System.Collections.Generic.HashSet[string]]::new()
+foreach ($file in $files) {
+    $entries = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8 | ConvertFrom-Json -NoEnumerate
+    if ($entries -isnot [array]) { throw "Expected a JSON array in $($file.FullName)" }
+    Write-Host "Loaded $($entries.Count) entries from $($file.Name)"
+    foreach ($entry in $entries) {
+        $iso = Get-IsoDate $entry $file.Name
+        if ($allByDate.ContainsKey($iso)) { throw "Duplicate Telugu date: $iso" }
+        if ($null -ne $entry.PSObject.Properties['en']) { throw "Unexpected English section in $($file.Name): $iso" }
+        $allByDate[$iso] = $entry
+        if ($file.BaseName.StartsWith($FestivalsToken)) { [void]$selectedDates.Add($iso) }
+    }
+}
 
-# Combine arrays
-$allFestivals = @($festivals2025) + @($festivals2026)
+$englishDates = [System.Collections.Generic.HashSet[string]]::new()
+$englishFiles = @(Get-ChildItem -LiteralPath $assetsDir -File | Where-Object {
+    $_.Name -match '^en_festivals\d{4}\.json$'
+} | Sort-Object Name)
+foreach ($file in $englishFiles) {
+    $entries = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8 | ConvertFrom-Json -NoEnumerate
+    if ($entries -isnot [array]) { throw "Expected a JSON array in $($file.FullName)" }
+    Write-Host "Loaded $($entries.Count) entries from $($file.Name)"
+    foreach ($entry in $entries) {
+        $iso = Get-IsoDate $entry $file.Name
+        if (-not $englishDates.Add($iso)) { throw "Duplicate English date: $iso" }
+        if (-not $allByDate.ContainsKey($iso)) { throw "English date has no Telugu record: $iso" }
+        if ($entry.Thidi -isnot [string] -or [string]::IsNullOrWhiteSpace($entry.Thidi) -or
+            $entry.year -isnot [string] -or [string]::IsNullOrWhiteSpace($entry.year) -or
+            $entry.festivals -isnot [array]) { throw "Invalid English fields for $iso" }
+        foreach ($festival in $entry.festivals) {
+            if ($festival -isnot [string] -or [string]::IsNullOrWhiteSpace($festival)) {
+                throw "Invalid English festival for $iso"
+            }
+        }
+        $telugu = $allByDate[$iso]
+        if ($entry.festivals.Count -ne @($telugu.festivals).Count) {
+            throw "Festival counts do not match for $iso"
+        }
+        $telugu | Add-Member -NotePropertyName en -NotePropertyValue ([PSCustomObject]@{
+            Thidi = $entry.Thidi
+            year = $entry.year
+            festivals = $entry.festivals
+        })
+    }
+}
 
-Write-Host "Total entries: $($allFestivals.Count)" -ForegroundColor Green
+$allFestivals = @($selectedDates | Sort-Object | ForEach-Object { $allByDate[$_] })
+$json = ConvertTo-Json -InputObject $allFestivals -Depth 10
+[System.IO.File]::WriteAllText($outputFile, $json, [System.Text.UTF8Encoding]::new($false))
 
-# Convert to JSON with proper formatting and UTF-8 encoding
-$json = $allFestivals | ConvertTo-Json -Depth 10
-[System.IO.File]::WriteAllText($outputFile, $json, [System.Text.Encoding]::UTF8)
-
-Write-Host "Successfully created $outputFile with proper UTF-8 encoding" -ForegroundColor Green
+Write-Host "Wrote $($allFestivals.Count) records to $outputFile" -ForegroundColor Green

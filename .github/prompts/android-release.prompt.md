@@ -25,8 +25,8 @@ Prepare the next Android release for the TeluguCalendar app by following the pro
 
 5. **Report the build command** to run (do not run it automatically):
    ```powershell
-   .\scripts\build-android.ps1 -Release -FestivalsToken te_festivals2026
+   .\scripts\build-android.ps1 -Release -FestivalsToken te_festivals
    ```
-   Adjust the year token if a newer festival JSON file exists under `assets/`.
+   This includes all Telugu years and their matching English translations.
 
 6. **Summarize** what was changed and remind the user to upload the AAB to Google Play Console after a successful build.

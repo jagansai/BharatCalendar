@@ -78,5 +78,6 @@ yarn-error.log
 assets/te_festivals*.json
 !assets/te_festivals2025.json
 !assets/te_festivals2026.json
+!assets/te_festivals2027.json
 assets/festivals.json
 android/app/src/main/assets/festivals*.json

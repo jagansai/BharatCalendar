@@ -6,7 +6,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import language from '../languages/selected';
+import { LanguageConfig } from '../languages/types';
 import { formatDateFromIso } from '../utils/date';
 import {
   dateFromIso,
@@ -23,6 +23,7 @@ import {
 type Props = {
   festivalDays: FestivalDay[];
   isDarkMode: boolean;
+  language: LanguageConfig;
 };
 
 type Palette = {
@@ -35,6 +36,8 @@ type Palette = {
   accentSoft: string;
   today: string;
   todaySoft: string;
+  selected: string;
+  selectedSoft: string;
   input: string;
   categories: Record<FestivalCategory, { accent: string; soft: string }>;
 };
@@ -49,6 +52,8 @@ const lightPalette: Palette = {
   accentSoft: '#ffedd5',
   today: '#2563eb',
   todaySoft: '#eff6ff',
+  selected: '#6d28d9',
+  selectedSoft: '#ede9fe',
   input: '#f8fafc',
   categories: {
     festival: { accent: '#b45309', soft: '#ffedd5' },
@@ -69,6 +74,8 @@ const darkPalette: Palette = {
   accentSoft: '#51331c',
   today: '#93c5fd',
   todaySoft: '#1e3a5f',
+  selected: '#c4b5fd',
+  selectedSoft: '#3b2b5b',
   input: '#111827',
   categories: {
     festival: { accent: '#fdba74', soft: '#51331c' },
@@ -100,7 +107,7 @@ function getMonthCells(month: Date): Array<string | null> {
   });
 }
 
-export default function FestivalCalendar({ festivalDays, isDarkMode }: Props) {
+export default function FestivalCalendar({ festivalDays, isDarkMode, language }: Props) {
   const palette = isDarkMode ? darkPalette : lightPalette;
   const sortedDays = useMemo(
     () => sortFestivalDays(festivalDays),
@@ -335,6 +342,7 @@ export default function FestivalCalendar({ festivalDays, isDarkMode }: Props) {
                 <Pressable
                   accessibilityLabel={day?.festivals.join(', ') || isoDate}
                   accessibilityRole="button"
+                  accessibilityState={{ selected: isSelected, disabled: !day }}
                   disabled={!day}
                   key={isoDate}
                   onPress={() => day && selectDay(day)}
@@ -350,6 +358,10 @@ export default function FestivalCalendar({ festivalDays, isDarkMode }: Props) {
                       borderWidth: 2,
                     },
                     isSelected && styles.selectedDayCell,
+                    isSelected && {
+                      backgroundColor: palette.selectedSoft,
+                      borderColor: isToday ? palette.today : palette.selected,
+                    },
                     !day && styles.unavailableDayCell,
                   ]}
                 >
@@ -608,6 +620,7 @@ const styles = StyleSheet.create({
     width: '12.8857%',
   },
   selectedDayCell: {
+    borderWidth: 2,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.18,

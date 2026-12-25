@@ -14,8 +14,53 @@ This app helps users browse and find festivals offline. Main features include:
 
 Clone the project and on windows / Linux, install powershell.  
 Run a language-specific build with `npm run android:build:te`, `npm run android:build:hi`, or `npm run android:build:ta`.
-The selected language is used by both the React Native screen and the native home-screen widget.
+The main screen provides a Telugu/English language selector and, on Android, a widget-only font size setting. Both settings persist and apply to all Android widgets. English calendar content is available for 25 December 2026 through 31 January 2027; dates without English translations fall back to Telugu.
 
+### Run on an Android emulator (Windows)
+
+Install the Android SDK, an Android Virtual Device (AVD), and the project dependencies first. Set `JAVA_HOME` to your JDK directory and `ANDROID_HOME` to the SDK directory. For example:
+
+```powershell
+$env:JAVA_HOME = 'D:\Program Files\Java\jdk-24.0.2'
+$env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
+& "$env:ANDROID_HOME\emulator\emulator.exe" -list-avds
+& "$env:ANDROID_HOME\emulator\emulator.exe" -avd Medium_Phone_API_36.0
+```
+
+Replace the AVD name if needed. Leave the emulator running, and in a second terminal at the repository root start Metro with `npm start`. In a third terminal, use the same environment variables and build the debug app:
+
+```powershell
+pwsh -NoProfile -File .\scripts\merge-festivals.ps1
+Push-Location .\android
+.\gradlew.bat :app:assembleDebug
+Pop-Location
+```
+
+Once the emulator is booted and the build succeeds, choose its serial from `adb devices` and install and launch the app:
+
+```powershell
+$adb = "$env:ANDROID_HOME\platform-tools\adb.exe"
+& $adb devices
+$serial = 'emulator-5554' # Replace with the emulator serial shown above.
+& $adb -s $serial reverse tcp:8081 tcp:8081
+& $adb -s $serial install -r .\android\app\build\outputs\apk\debug\app-debug.apk
+& $adb -s $serial shell am start -n com.telugufestivalreminderclean/.MainActivity
+```
+
+Leave Metro running while using the debug app. `install -r` preserves existing app data; if installation fails because of signing differences, resolve that explicitly rather than uninstalling the app automatically.
+
+### Adding Telugu calendar data
+
+The `extract-telugu-calendar` skill guides image transcription and review. For a reviewed month JSON containing one entry per day, run:
+
+```powershell
+pwsh -NoProfile -File .\scripts\import-festival-month.ps1 -MonthFile <path-to-reviewed-json> -Year <year> -Month <month>
+pwsh -NoProfile -File .\scripts\merge-festivals.ps1
+```
+
+The import script checks the month's dates and rejects overlaps rather than overwriting existing entries. It does not perform OCR; the image must first be transcribed and reviewed. Add a `.gitignore` exception when creating a new yearly file. The merged `assets/festivals.json` is generated and Git-ignored.
+
+English translations are maintained in `assets/en_festivals<year>.json` with the same source fields and an ISO date in parentheses. The 2027 file also includes 25–31 December 2026. Match translations to the Telugu records by ISO date, preserve the festival order and count, and review names and tithis against the Telugu source. The merge script adds an `en` section to each translated Telugu record and rejects duplicate or unmatched dates. The Android build uses the same merge.
 
 #### Android build with single-source JSON (widget sync)
 
