@@ -151,6 +151,7 @@ try {
   } else {
     ./gradlew copyFestivalJson $gradleCmd
   }
+  if ($LASTEXITCODE -ne 0) { throw "Android build failed with exit code $LASTEXITCODE." }
 }
 finally {
   Pop-Location

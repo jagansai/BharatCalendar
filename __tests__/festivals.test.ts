@@ -94,18 +94,18 @@ describe('festival data helpers', () => {
       .toEqual(parseFestivalDay(raw, 'te'));
   });
 
-  test('English source covers the requested dates and preserves festival counts', () => {
-    const english: Array<{ date: string; festivals: string[] }> = require('../assets/en_festivals2027.json');
-    const telugu2026: Array<{ date: string; festivals: string[] }> = require('../assets/te_festivals2026.json');
-    const telugu2027: Array<{ date: string; festivals: string[] }> = require('../assets/te_festivals2027.json');
-    const telugu = new Map([...telugu2026, ...telugu2027].map(day => [extractIsoDate(day.date), day]));
+  test('embedded English covers the requested dates and preserves festival counts', () => {
+    type SourceDay = { date: string; festivals: string[]; en?: { festivals: string[] } };
+    const telugu2026: SourceDay[] = require('../assets/te_festivals2026.json');
+    const telugu2027: SourceDay[] = require('../assets/te_festivals2027.json');
+    const english = [...telugu2026, ...telugu2027].filter(day => day.en);
     const expectedDates = [
       ...Array.from({ length: 7 }, (_, index) => `2026-12-${25 + index}`),
       ...Array.from({ length: 31 }, (_, index) => `2027-01-${String(index + 1).padStart(2, '0')}`),
     ];
     expect(english.map(day => extractIsoDate(day.date))).toEqual(expectedDates);
     for (const day of english) {
-      expect(day.festivals).toHaveLength(telugu.get(extractIsoDate(day.date))!.festivals.length);
+      expect(day.en!.festivals).toHaveLength(day.festivals.length);
     }
   });
 

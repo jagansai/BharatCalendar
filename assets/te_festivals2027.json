@@ -1,234 +1,402 @@
 [
   {
     "date": "1 జనవరి, 2027 (2027-01-01)",
-    "Thidi": "మార్గశిర బహుళ నవమి",
+    "Thidi": "మార్గశిర బహుళ నవమి మ. 1.10",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [
-      "ఆంగ్ల నూతన సంవత్సరం"
+      "ఆంగ్ల సంవత్సరాది"
     ],
-    "category": "festival"
+    "category": "national day",
+    "en": {
+      "Thidi": "Margasira Bahula Navami, afternoon 1:10",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": [
+        "New Year's Day"
+      ]
+    }
   },
   {
     "date": "2 జనవరి, 2027 (2027-01-02)",
-    "Thidi": "మార్గశిర బహుళ దశమి",
+    "Thidi": "మార్గశిర బహుళ దశమి మ. 2.24",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Bahula Dasami, afternoon 2:24",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "3 జనవరి, 2027 (2027-01-03)",
-    "Thidi": "మార్గశిర బహుళ ఏకాదశి",
+    "Thidi": "మార్గశిర బహుళ ఏకాదశి సా. 4.08",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
-    "festivals": [
-      "ఏకాదశి (బహుళ)"
-    ],
-    "category": "festival"
+    "festivals": [],
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Bahula Ekadasi, evening 4:08",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "4 జనవరి, 2027 (2027-01-04)",
-    "Thidi": "మార్గశిర బహుళ ద్వాదశి",
+    "Thidi": "మార్గశిర బహుళ ద్వాదశి సా. 6.15",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Bahula Dwadasi, evening 6:15",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "5 జనవరి, 2027 (2027-01-05)",
-    "Thidi": "మార్గశిర బహుళ త్రయోదశి",
+    "Thidi": "మార్గశిర బహుళ త్రయోదశి రా. 8.39",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Bahula Trayodasi, night 8:39",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "6 జనవరి, 2027 (2027-01-06)",
-    "Thidi": "మార్గశిర బహుళ చతుర్దశి",
+    "Thidi": "మార్గశిర బహుళ చతుర్దశి రా. 11.14",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
-    "festivals": [],
-    "category": "festival"
+    "festivals": [
+      "మాస శివరాత్రి"
+    ],
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Bahula Chaturdasi, night 11:14",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": [
+        "Masa Shivaratri"
+      ]
+    }
   },
   {
     "date": "7 జనవరి, 2027 (2027-01-07)",
-    "Thidi": "మార్గశిర అమావాస్య",
+    "Thidi": "మార్గశిర అమావాస్య రా. 1.54",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Amavasya, night 1:54",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "8 జనవరి, 2027 (2027-01-08)",
-    "Thidi": "పుష్య శుక్ల పాడ్యమి",
+    "Thidi": "పుష్య శుక్ల పాడ్యమి తె. 4.33",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Padyami, early morning 4:33",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "9 జనవరి, 2027 (2027-01-09)",
-    "Thidi": "పుష్య శుక్ల విదియ",
+    "Thidi": "పుష్య శుక్ల విదియ పూర్తి",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Vidiya, full day",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "10 జనవరి, 2027 (2027-01-10)",
-    "Thidi": "పుష్య శుక్ల తదియ",
+    "Thidi": "పుష్య శుక్ల విదియ ఉ. 7.07",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Vidiya, morning 7:07",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "11 జనవరి, 2027 (2027-01-11)",
-    "Thidi": "పుష్య శుక్ల చవితి",
+    "Thidi": "పుష్య శుక్ల తదియ ఉ. 9.28",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
-    "festivals": [
-      "ఉత్తరాషాఢి ప్రారంభం"
-    ],
-    "category": "festival"
+    "festivals": [],
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Tadiya, morning 9:28",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "12 జనవరి, 2027 (2027-01-12)",
-    "Thidi": "పుష్య శుక్ల పంచమి",
+    "Thidi": "పుష్య శుక్ల చవితి ఉ. 11.29",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Chaviti, morning 11:29",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "13 జనవరి, 2027 (2027-01-13)",
-    "Thidi": "పుష్య శుక్ల షష్ఠి",
+    "Thidi": "పుష్య శుక్ల పంచమి మ. 1.02",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Panchami, afternoon 1:02",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "14 జనవరి, 2027 (2027-01-14)",
-    "Thidi": "పుష్య శుక్ల సప్తమి",
+    "Thidi": "పుష్య శుక్ల షష్ఠి మ. 1.58",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [
       "భోగి"
     ],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Shashthi, afternoon 1:58",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": [
+        "Bhogi"
+      ]
+    }
   },
   {
     "date": "15 జనవరి, 2027 (2027-01-15)",
-    "Thidi": "పుష్య శుక్ల అష్టమి",
+    "Thidi": "పుష్య శుక్ల సప్తమి మ. 2.13",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [
-      "మకర సంక్రాంతి"
+      "మకర సంక్రాంతి (ఉత్తరాయణం పుణ్యకాలం ప్రారంభం)"
     ],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Saptami, afternoon 2:13",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": [
+        "Makara Sankranti (Uttarayanam auspicious period begins)"
+      ]
+    }
   },
   {
     "date": "16 జనవరి, 2027 (2027-01-16)",
-    "Thidi": "పుష్య శుక్ల నవమి",
+    "Thidi": "పుష్య శుక్ల అష్టమి మ. 1.43",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [
       "కనుమ"
     ],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Ashtami, afternoon 1:43",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": [
+        "Kanuma"
+      ]
+    }
   },
   {
     "date": "17 జనవరి, 2027 (2027-01-17)",
-    "Thidi": "పుష్య శుక్ల దశమి",
+    "Thidi": "పుష్య శుక్ల నవమి మ. 12.26",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Navami, afternoon 12:26",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "18 జనవరి, 2027 (2027-01-18)",
-    "Thidi": "పుష్య శుక్ల ఏకాదశి",
+    "Thidi": "పుష్య శుక్ల దశమి ఉ. 10.27",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Dasami, morning 10:27",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "19 జనవరి, 2027 (2027-01-19)",
-    "Thidi": "పుష్య శుక్ల ద్వాదశి",
+    "Thidi": "పుష్య శుక్ల ఏకాదశి ఉ. 7.49, ద్వాదశి తె. 4.41",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Ekadasi, morning 7:49; Dwadasi, early morning 4:41",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "20 జనవరి, 2027 (2027-01-20)",
-    "Thidi": "పుష్య శుక్ల త్రయోదశి",
+    "Thidi": "పుష్య శుక్ల త్రయోదశి రా. 1.11",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Trayodasi, night 1:11",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "21 జనవరి, 2027 (2027-01-21)",
-    "Thidi": "పుష్య శుక్ల చతుర్దశి",
+    "Thidi": "పుష్య శుక్ల చతుర్దశి రా. 9.30",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Sukla Chaturdasi, night 9:30",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "22 జనవరి, 2027 (2027-01-22)",
-    "Thidi": "పుష్య పౌర్ణమి",
+    "Thidi": "పుష్య పౌర్ణమి సా. 5.47",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Pournami, evening 5:47",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "23 జనవరి, 2027 (2027-01-23)",
-    "Thidi": "పుష్య బహుళ పాడ్యమి",
+    "Thidi": "పుష్య బహుళ పాడ్యమి మ. 2.12",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Bahula Padyami, afternoon 2:12",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "24 జనవరి, 2027 (2027-01-24)",
-    "Thidi": "పుష్య బహుళ విదియ",
+    "Thidi": "పుష్య బహుళ విదియ ఉ. 10.57",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Bahula Vidiya, morning 10:57",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "25 జనవరి, 2027 (2027-01-25)",
-    "Thidi": "పుష్య బహుళ తదియ",
+    "Thidi": "పుష్య బహుళ తదియ ఉ. 8.10, చవితి తె. 6.00",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
-    "festivals": [],
-    "category": "festival"
+    "festivals": [
+      "సంకష్టహర చతుర్థి"
+    ],
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Bahula Tadiya, morning 8:10; Chaviti, early morning 6:00",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": [
+        "Sankashtahara Chaturthi"
+      ]
+    }
   },
   {
     "date": "26 జనవరి, 2027 (2027-01-26)",
-    "Thidi": "పుష్య బహుళ చవితి",
+    "Thidi": "పుష్య బహుళ పంచమి తె. 4.33",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [
-      "సంకటహర చతుర్థి",
-      "గణతంత్ర దినోత్సవం"
+      "రిపబ్లిక్ డే"
     ],
-    "category": "festival"
+    "category": "national day",
+    "en": {
+      "Thidi": "Pushya Bahula Panchami, early morning 4:33",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": [
+        "Republic Day"
+      ]
+    }
   },
   {
     "date": "27 జనవరి, 2027 (2027-01-27)",
-    "Thidi": "పుష్య బహుళ పంచమి",
+    "Thidi": "పుష్య బహుళ షష్ఠి రా. 3.53",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Bahula Shashthi, night 3:53",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "28 జనవరి, 2027 (2027-01-28)",
-    "Thidi": "పుష్య బహుళ షష్ఠి",
+    "Thidi": "పుష్య బహుళ సప్తమి తె. 4.03",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Bahula Saptami, early morning 4:03",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "29 జనవరి, 2027 (2027-01-29)",
-    "Thidi": "పుష్య బహుళ సప్తమి",
+    "Thidi": "పుష్య బహుళ అష్టమి తె. 4.58",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Bahula Ashtami, early morning 4:58",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "30 జనవరి, 2027 (2027-01-30)",
-    "Thidi": "పుష్య బహుళ అష్టమి",
+    "Thidi": "పుష్య బహుళ నవమి ఉ. 6.33",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Bahula Navami, morning 6:33",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "31 జనవరి, 2027 (2027-01-31)",
-    "Thidi": "పుష్య బహుళ నవమి",
+    "Thidi": "పుష్య బహుళ దశమి పూర్తి",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Pushya Bahula Dasami, full day",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   }
 ]

@@ -10,6 +10,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'validate-festival-english.ps1')
 $yearFile = Join-Path $PSScriptRoot ".." "assets" "te_festivals$Year.json"
 $monthEntries = Get-Content -LiteralPath $MonthFile -Raw -Encoding UTF8 | ConvertFrom-Json -NoEnumerate
 if ($monthEntries -isnot [array]) {
@@ -34,6 +35,7 @@ foreach ($entry in $monthEntries) {
             throw "Each festival must be a non-empty string."
         }
     }
+    Assert-FestivalEnglish -Entry $entry -Source $MonthFile
     $match = [regex]::Match($entry.date, '\((\d{4}-\d{2}-\d{2})\)')
     $date = [DateTime]::MinValue
     if (-not $match.Success -or -not [DateTime]::TryParseExact(

@@ -1504,48 +1504,83 @@
     "Thidi": "మార్గశిర బహుళ విదియ రా 3:21",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Bahula Vidiya, night 3:21",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "26 డిసెంబర్, 2026 (2026-12-26)",
     "Thidi": "మార్గశిర బహుళ తదియ రా 1:04",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Bahula Tadiya, night 1:04",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "27 డిసెంబర్, 2026 (2026-12-27)",
     "Thidi": "మార్గశిర బహుళ చవితి రా 10:57",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Bahula Chaviti, night 10:57",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "28 డిసెంబర్, 2026 (2026-12-28)",
     "Thidi": "మార్గశిర బహుళ పంచమి రా 9:02",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Bahula Panchami, night 9:02",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "29 డిసెంబర్, 2026 (2026-12-29)",
     "Thidi": "మార్గశిర బహుళ షష్ఠి రా 7:28",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Bahula Shashthi, night 7:28",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "30 డిసెంబర్, 2026 (2026-12-30)",
     "Thidi": "మార్గశిర బహుళ సప్తమి రా 6:13",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Bahula Saptami, night 6:13",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   },
   {
     "date": "31 డిసెంబర్, 2026 (2026-12-31)",
     "Thidi": "మార్గశిర బహుళ అష్టమి సా 5:28",
     "year": "శ్రీ పరాభవ నామ సంవత్సరం",
     "festivals": [],
-    "category": "festival"
+    "category": "festival",
+    "en": {
+      "Thidi": "Margasira Bahula Ashtami, evening 5:28",
+      "year": "Sri Parabhava Nama Samvatsaram",
+      "festivals": []
+    }
   }
 ]

@@ -4,6 +4,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot 'validate-festival-english.ps1')
 
 $assetsDir = Join-Path $PSScriptRoot ".." "assets"
 $outputFile = Join-Path $assetsDir "festivals.json"
@@ -26,6 +27,13 @@ $files = @(Get-ChildItem -LiteralPath $assetsDir -File | Where-Object {
 $selectedFiles = @($files | Where-Object { $_.BaseName.StartsWith($FestivalsToken) })
 if ($selectedFiles.Count -eq 0) { throw "No Telugu festival files found for $FestivalsToken" }
 
+$englishFiles = @(Get-ChildItem -LiteralPath $assetsDir -File | Where-Object {
+    $_.Name -match '^en_festivals\d{4}\.json$'
+})
+if ($englishFiles.Count -gt 0) {
+    throw "Standalone English festival files are no longer supported. Move their translations into the matching Telugu records: $($englishFiles.Name -join ', ')"
+}
+
 $allByDate = @{}
 $selectedDates = [System.Collections.Generic.HashSet[string]]::new()
 foreach ($file in $files) {
@@ -35,41 +43,9 @@ foreach ($file in $files) {
     foreach ($entry in $entries) {
         $iso = Get-IsoDate $entry $file.Name
         if ($allByDate.ContainsKey($iso)) { throw "Duplicate Telugu date: $iso" }
-        if ($null -ne $entry.PSObject.Properties['en']) { throw "Unexpected English section in $($file.Name): $iso" }
+        Assert-FestivalEnglish -Entry $entry -Source $file.Name
         $allByDate[$iso] = $entry
         if ($file.BaseName.StartsWith($FestivalsToken)) { [void]$selectedDates.Add($iso) }
-    }
-}
-
-$englishDates = [System.Collections.Generic.HashSet[string]]::new()
-$englishFiles = @(Get-ChildItem -LiteralPath $assetsDir -File | Where-Object {
-    $_.Name -match '^en_festivals\d{4}\.json$'
-} | Sort-Object Name)
-foreach ($file in $englishFiles) {
-    $entries = Get-Content -LiteralPath $file.FullName -Raw -Encoding UTF8 | ConvertFrom-Json -NoEnumerate
-    if ($entries -isnot [array]) { throw "Expected a JSON array in $($file.FullName)" }
-    Write-Host "Loaded $($entries.Count) entries from $($file.Name)"
-    foreach ($entry in $entries) {
-        $iso = Get-IsoDate $entry $file.Name
-        if (-not $englishDates.Add($iso)) { throw "Duplicate English date: $iso" }
-        if (-not $allByDate.ContainsKey($iso)) { throw "English date has no Telugu record: $iso" }
-        if ($entry.Thidi -isnot [string] -or [string]::IsNullOrWhiteSpace($entry.Thidi) -or
-            $entry.year -isnot [string] -or [string]::IsNullOrWhiteSpace($entry.year) -or
-            $entry.festivals -isnot [array]) { throw "Invalid English fields for $iso" }
-        foreach ($festival in $entry.festivals) {
-            if ($festival -isnot [string] -or [string]::IsNullOrWhiteSpace($festival)) {
-                throw "Invalid English festival for $iso"
-            }
-        }
-        $telugu = $allByDate[$iso]
-        if ($entry.festivals.Count -ne @($telugu.festivals).Count) {
-            throw "Festival counts do not match for $iso"
-        }
-        $telugu | Add-Member -NotePropertyName en -NotePropertyValue ([PSCustomObject]@{
-            Thidi = $entry.Thidi
-            year = $entry.year
-            festivals = $entry.festivals
-        })
     }
 }
 

@@ -60,7 +60,7 @@ pwsh -NoProfile -File .\scripts\merge-festivals.ps1
 
 The import script checks the month's dates and rejects overlaps rather than overwriting existing entries. It does not perform OCR; the image must first be transcribed and reviewed. Add a `.gitignore` exception when creating a new yearly file. The merged `assets/festivals.json` is generated and Git-ignored.
 
-English translations are maintained in `assets/en_festivals<year>.json` with the same source fields and an ISO date in parentheses. The 2027 file also includes 25–31 December 2026. Match translations to the Telugu records by ISO date, preserve the festival order and count, and review names and tithis against the Telugu source. The merge script adds an `en` section to each translated Telugu record and rejects duplicate or unmatched dates. The Android build uses the same merge.
+English translations are maintained alongside Telugu in each `assets/te_festivals<year>.json` record as an optional `en` object containing `Thidi`, `year`, and `festivals`. Preserve the festival order and count, and review both languages against the calendar. The import and merge scripts validate the English fields; the merge rejects duplicate dates and obsolete standalone English files. The Android build uses the same merge.
 
 #### Android build with single-source JSON (widget sync)
 
